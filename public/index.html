@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Job Application Tracker</h1>
+        <p>Track applications, interviews, deadlines, and offers.</p>
+    </div>
+
+    <button id="addApplicationBtn">+ Add Application</button>
+</header>
+
+<main>
+
+    <section class="dashboard">
+
+        <div class="stat-card">
+            <span>Total Applications</span>
+            <strong id="total">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Applied</span>
+            <strong id="applied">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Interviews</span>
+            <strong id="interviews">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Offers</span>
+            <strong id="offers">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Rejected</span>
+            <strong id="rejected">0</strong>
+        </div>
+
+    </section>
+
+    <section class="controls">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search company or position..."
+        >
+
+        <select id="statusFilter">
+            <option value="All">All Statuses</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+
+    </section>
+
+    <section class="applications">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Position</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Date Applied</th>
+                    <th>Deadline</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="applicationTable">
+            </tbody>
+
+        </table>
+
+        <div id="emptyState" class="empty-state">
+            <h2>No applications yet</h2>
+            <p>Add your first job application to get started.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<div id="modal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Add Application</h2>
+            <button id="closeModal">&times;</button>
+        </div>
+
+        <form id="applicationForm">
+
+            <input type="hidden" id="applicationId">
+
+            <label>
+                Company
+                <input type="text" id="company" required>
+            </label>
+
+            <label>
+                Position
+                <input type="text" id="position" required>
+            </label>
+
+            <label>
+                Location
+                <input type="text" id="location">
+            </label>
+
+            <label>
+                Status
+                <select id="status">
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Offer">Offer</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </label>
+
+            <label>
+                Date Applied
+                <input type="date" id="dateApplied">
+            </label>
+
+            <label>
+                Deadline
+                <input type="date" id="deadline">
+            </label>
+
+            <label>
+                Notes
+                <textarea id="notes" rows="4"></textarea>
+            </label>
+
+            <div class="form-actions">
+                <button type="button" id="cancelBtn">Cancel</button>
+                <button type="submit" class="primary">
+                    Save Application
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
